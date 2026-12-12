@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head><title>AI Content Generator</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:-apple-system,sans-serif; }
+body { background: linear-gradient(135deg, #fdf4ff, #ffe4e6, #ffedd5); padding:20px; }
+.header { background: linear-gradient(135deg, #a855f7, #ec4899, #f97316); color:white; padding:30px; border-radius:20px; text-align:center; margin-bottom:20px; }
+.box { background:white; padding:25px; border-radius:20px; max-width:700px; margin:0 auto 20px; }
+input { width:100%; padding:13px; margin-bottom:12px; border:2px solid #f3e8ff; border-radius:12px; font-size:16px; }
+.btn { width:100%; padding:15px; border:none; border-radius:12px; font-size:18px; font-weight:bold; color:white; background: linear-gradient(135deg, #a855f7, #ec4899, #f97316); cursor:pointer; }
+.card { background:#fdf4ff; padding:15px; border-radius:12px; margin-bottom:12px; }
+.hashtag { background:#a855f7; color:white; padding:5px 10px; border-radius:20px; display:inline-block; margin:3px; }
+</style></head>
+<body>
+<div class="header"><h1>✨ AI Content Generator</h1><p>Captions • Hashtags • Ideas</p></div>
+<div class="box">
+<input id="topic" placeholder="e.g. Fitness, Food, Business" value="Fitness">
+<button class="btn" onclick="generate()">✨ Generate Content</button>
+</div>
+<div class="box" id="result" style="display:none;">
+<div class="card"><h3>📝 CAPTION</h3><p id="caption"></p></div>
+<div class="card"><h3>#️⃣ HASHTAGS</h3><div id="hashtags"></div></div>
+<div class="card"><h3>💡 IDEAS</h3><ul id="ideas"></ul></div>
+<button class="btn" onclick="generate()">🔄 Generate Again</button>
+</div>
+<script>
+async function generate(){
+  let topic = document.getElementById('topic').value || 'Fitness';
+  let r = await fetch('/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({topic: topic})});
+  let data = await r.json();
+  document.getElementById('caption').innerText = data.caption;
+  document.getElementById('hashtags').innerHTML = data.hashtags.split(' ').map(h=>`<span class="hashtag">${h}</span>`).join('');
+  document.getElementById('ideas').innerHTML = data.ideas.map(i=>`<li>${i}</li>`).join('');
+  document.getElementById('result').style.display = 'block';
+}
+</script>
+</body></html>
